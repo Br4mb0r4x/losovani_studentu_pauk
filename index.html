@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10172f">
+  <title>Pokémon Arena — Losování studentů</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pokémon Arena domů"><span class="brand-ball"></span><span>POKÉMON <b>ACADEMY</b></span></a>
+    <div class="top-actions">
+      <span class="live-pill"><i></i> TRAINER MODE</span>
+      <button class="icon-btn" id="soundToggle" title="Zapnout/vypnout zvuk" aria-label="Zapnout nebo vypnout zvuk">♫</button>
+      <button class="icon-btn" id="fullscreenBtn" title="Celá obrazovka" aria-label="Celá obrazovka">⛶</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">LEAGUE OF CLASSROOM CHAMPIONS</p>
+        <h1>Pokémon <span>Arena</span></h1>
+        <p class="hero-sub">Jeden Pokéball. Dva trenéři. Jen jeden vítěz.</p>
+        <div class="hero-stats">
+          <div><strong id="totalCount">0</strong><small>trenérů</small></div>
+          <div><strong id="leftCount">0</strong><small>čeká na los</small></div>
+          <div><strong id="battleCount">0</strong><small>soubojů</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-ball"><span></span></div>
+        <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="spark s3">✦</div>
+      </div>
+    </section>
+
+    <section class="layout-grid">
+      <aside class="side-column">
+        <section class="glass-card roster-card">
+          <div class="section-heading"><div><p class="eyebrow">TVŮJ TÝM</p><h2>Trenéři <span class="heading-icon">✦</span></h2></div><span class="count-chip" id="rosterChip">0 / 0</span></div>
+          <form id="addForm" class="add-form">
+            <input id="studentName" type="text" maxlength="40" placeholder="Jméno studenta…" autocomplete="off" required>
+            <button class="add-btn" type="submit" aria-label="Přidat studenta">+</button>
+          </form>
+          <div class="roster-tools">
+            <button class="text-btn" id="demoBtn">＋ Ukázková jména</button>
+            <button class="text-btn danger-text" id="resetRoundBtn">↻ Nové kolo</button>
+          </div>
+          <div class="roster-list" id="rosterList"></div>
+          <p class="tiny-note">Každý student může být v jednom kole vybrán pouze jednou.</p>
+        </section>
+
+        <section class="glass-card rules-card">
+          <p class="eyebrow">PRAVIDLA ARÉNY</p>
+          <div class="rule"><span>01</span><p>Pokéball projíždí polem se jmény.</p></div>
+          <div class="rule"><span>02</span><p>Vybere dva soupeře do finálního souboje.</p></div>
+          <div class="rule"><span>03</span><p>Ostatní pro toto kolo vypadávají z losování.</p></div>
+          <div class="rule"><span>04</span><p>Poražený Pokémoního souboje jde k tabuli.</p></div>
+        </section>
+      </aside>
+
+      <div class="main-column">
+        <section class="glass-card draw-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">ROUND 01 · RANDOM CHALLENGE</p><h2>Pokéballový výběr</h2></div>
+            <span class="status-badge" id="drawStatus">PŘIPRAVENO</span>
+          </div>
+          <p class="section-desc">Všichni trenéři jsou na hracím poli. Pokéball se rozběhne, zastaví u prvního soupeře… a pak najde druhého!</p>
+          <div class="board-frame">
+            <div class="board-topline"><span>◈ HRACÍ POLE TRENÉRŮ</span><span id="boardCounter">0 TRENÉRŮ</span></div>
+            <div class="name-board" id="nameBoard">
+              <div class="empty-board"><span>✦</span><b>Aréna čeká na trenéry</b><small>Přidej studenty do seznamu vlevo.</small></div>
+            </div>
+            <div class="ball-runner" id="ballRunner" aria-hidden="true"><div class="mini-ball"></div><span>POKÉBALL</span></div>
+          </div>
+          <div class="draw-footer">
+            <div class="draw-message" id="drawMessage"><span class="message-dot"></span><span>Připraveni? Dva trenéři budou vybráni náhodně.</span></div>
+            <button class="launch-btn" id="drawBtn"><span>◉</span> SPUSTIT LOSOVÁNÍ <b>→</b></button>
+          </div>
+          <div class="selection-result" id="selectionResult" hidden>
+            <div class="result-label">VSTUPUJÍ DO ARÉNY</div>
+            <div class="selected-pair" id="selectedPair"></div>
+          </div>
+        </section>
+
+        <section class="arena-card" id="arenaSection">
+          <div class="arena-header">
+            <div><p class="eyebrow">POKÉMON LEAGUE · FINAL MATCH</p><h2>Finální souboj</h2></div>
+            <span class="arena-live" id="arenaStatus"><i></i> ČEKÁ NA SOUPEŘE</span>
+          </div>
+          <div class="battle-stage" id="battleStage">
+            <div class="arena-lights"></div>
+            <div class="versus-label">VS</div>
+            <div class="fighter fighter-left" id="fighter0">
+              <div class="trainer-label">PLAYER 01</div><div class="trainer-name" id="name0">???</div>
+              <div class="pokemon-art" id="art0"><span class="silhouette">?</span></div>
+              <div class="pokemon-name" id="pokemon0">Čeká na trenéra</div>
+              <div class="hp-label"><span>HP</span><b id="hpText0">— / 100</b></div><div class="hp-track"><i id="hpBar0"></i></div>
+              <div class="fighter-state" id="state0">PŘIPRAVEN</div>
+            </div>
+            <div class="fighter fighter-right" id="fighter1">
+              <div class="trainer-label">PLAYER 02</div><div class="trainer-name" id="name1">???</div>
+              <div class="pokemon-art" id="art1"><span class="silhouette">?</span></div>
+              <div class="pokemon-name" id="pokemon1">Čeká na trenéra</div>
+              <div class="hp-label"><span>HP</span><b id="hpText1">— / 100</b></div><div class="hp-track"><i id="hpBar1"></i></div>
+              <div class="fighter-state" id="state1">PŘIPRAVEN</div>
+            </div>
+            <div class="battle-flash" id="battleFlash"></div>
+            <div class="attack-callout" id="attackCallout"></div>
+          </div>
+          <div class="battle-controls">
+            <div class="battle-info" id="battleInfo"><b>⚡ Aréna je připravena</b><small>Po vylosování dvou trenérů začne automatický souboj.</small></div>
+            <button class="battle-btn" id="battleBtn" disabled>⚔ ZAČÍT SOUBOJ</button>
+          </div>
+          <div class="battle-log-wrap"><div class="log-title">ZÁZNAM ZÁPASU <span>LIVE</span></div><div class="battle-log" id="battleLog"><p class="log-placeholder">Zde se objeví průběh finálního souboje…</p></div></div>
+          <div class="champion-banner" id="championBanner" hidden>
+            <div class="trophy">🏆</div><div><p class="eyebrow">VÍTĚZ ARÉNY</p><h3 id="winnerName">Vítěz</h3><p id="loserName">Poražený jde k tabuli.</p></div><div class="champion-stamp">CHAMPION</div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="glass-card history-card">
+      <div class="section-heading"><div><p class="eyebrow">HALL OF FAME</p><h2>Kronika akademie</h2></div><button class="text-btn danger-text" id="clearHistoryBtn">Smazat historii</button></div>
+      <div id="historyList" class="history-list"><p class="tiny-note">Zatím se neodehrál žádný zápas.</p></div>
+    </section>
+    <footer>POKÉMON ACADEMY <span>✦</span> TRAIN HARD · BATTLE FAIR</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
